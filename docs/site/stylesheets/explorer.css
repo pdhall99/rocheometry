@@ -1,0 +1,68 @@
+/* Explorer page. */
+.explorer-picture-frame svg {
+  display: block;
+  width: 100%;
+  max-height: 24rem;
+}
+
+.explorer .lobe {
+  fill: none;
+  stroke: var(--md-default-fg-color--light);
+  stroke-dasharray: 4 3;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.explorer .surface {
+  fill: var(--md-primary-fg-color);
+  fill-opacity: 0.35;
+  stroke: none;
+}
+
+.explorer .outline {
+  fill: none;
+  stroke: var(--md-primary-fg-color);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.explorer .l1 {
+  fill: var(--md-accent-fg-color);
+}
+
+.explorer-busy .explorer-picture-frame {
+  opacity: 0.6;
+  transition: opacity 0.2s 0.15s;
+}
+
+.explorer-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.6rem 1.5rem;
+  margin: 1rem 0;
+}
+
+.explorer-controls label:has(input[type="range"]) {
+  display: flex;
+  flex-direction: column;
+}
+
+.explorer-controls fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.explorer [hidden] {
+  display: none !important;
+}
+
+.explorer-readouts th,
+.explorer-readouts td {
+  padding: 0.2rem 0.8rem;
+  text-align: right;
+}
+
+.explorer-readouts :is(th, td):nth-child(-n + 2) {
+  text-align: left;
+}
