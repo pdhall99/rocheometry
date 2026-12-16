@@ -1,0 +1,123 @@
+/* Explorer page. */
+.explorer-picture-frame svg {
+  display: block;
+  width: 100%;
+  max-height: 24rem;
+}
+
+.explorer .lobe {
+  fill: none;
+  stroke: var(--md-default-fg-color--light);
+  stroke-dasharray: 4 3;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.explorer .surface {
+  fill: var(--md-primary-fg-color);
+  fill-opacity: 0.45;
+  stroke: none;
+}
+
+.explorer #reference-points {
+  fill: var(--md-accent-fg-color);
+  pointer-events: none;
+}
+
+.explorer-busy .explorer-picture-frame {
+  opacity: 0.6;
+  transition: opacity 0.2s 0.15s;
+}
+
+.explorer-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.6rem 1.5rem;
+  margin: 1rem 0;
+}
+
+.explorer-actions,
+.explorer-level {
+  grid-column: 1 / -1;
+}
+
+.explorer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.explorer-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--md-typeset-a-color);
+  cursor: pointer;
+}
+
+.explorer-download:disabled {
+  color: var(--md-default-fg-color--light);
+  cursor: default;
+}
+
+.explorer-slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  align-content: start;
+  gap: 0.25rem;
+}
+
+.explorer-slider input[type="number"] {
+  width: 13ch;
+  padding: 0.15em 0.35em;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+  background: var(--md-default-bg-color);
+  color: inherit;
+  font: inherit;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.explorer-slider input[type="number"]:focus {
+  outline: 2px solid var(--md-accent-fg-color);
+}
+
+.explorer-slider input[type="range"],
+.explorer-slider small {
+  grid-column: 1 / -1;
+}
+
+.explorer-slider small {
+  display: none;
+}
+
+.explorer-slider input:invalid ~ small {
+  display: block;
+}
+
+.explorer-level label + label {
+  margin-inline-start: 0.75rem;
+}
+
+.explorer-controls fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.explorer [hidden] {
+  display: none !important;
+}
+
+.explorer-readouts th,
+.explorer-readouts td {
+  padding: 0.2rem 0.8rem;
+  text-align: right;
+}
+
+.explorer-readouts :is(th, td):nth-child(-n + 2) {
+  text-align: left;
+}

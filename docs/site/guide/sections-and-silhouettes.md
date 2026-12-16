@@ -73,7 +73,14 @@ The cut, occlusion between the components and draw order are left to the caller.
 `Fitted()` silhouettes have a fixed layout of 88 segments; `Reference()` traces the exact limb.
 If the limb search cannot resolve a degenerate case, a silhouette raises `DegenerateLineOfSightError` or `ComponentOwnershipError`, both `RuntimeError`s.
 
-This example overlays the sections and limbs of a contact binary seen at 60°, using the optional `plot` extra:
+### Comparing a section and a silhouette
+
+The [explorer](../explorer/index.md) shows where a plane cuts the stars.
+The silhouette also includes points outside the plane where the line of sight grazes the surface.
+The outer outlines coincide at 0° and 90°, but can differ at intermediate inclinations.
+
+Try a contact binary with `q = 0.01`, a fill-out factor of 0.5 and a plane inclination of 45°.
+This example uses the optional `plot` extra to overlay the sections (dashed) and the projected limbs (solid).
 
 ```pycon
 >>> from math import pi
@@ -82,14 +89,17 @@ This example overlays the sections and limbs of a contact binary seen at 60°, u
 >>> import rocheometry
 >>> from rocheometry.matplotlib import path_patch
 >>>
->>> binary = rocheometry.BinaryGeometry(0.3)
+>>> binary = rocheometry.BinaryGeometry(0.01)
 >>> level = binary.component(1).surface(fill_out_factor=0.5).potential
->>> sky = rocheometry.CentrelinePlane(pi / 3)
+>>> sky = rocheometry.CentrelinePlane(pi / 4)
 >>> parts = [binary.component(k).surface(potential=level) for k in (1, 2)]
 >>> sections = [part.section(sky) for part in parts]
 >>> limbs = [part.silhouette_envelope(sky) for part in parts]
 >>> all(not path.closed for limb in limbs for path in limb.paths)
 True
+>>> # Compare the heights above the centreline for the more massive star.
+>>> print(f"{limbs[1].bounds[3] / sections[1].bounds[3] - 1:.1%}")
+2.1%
 >>> fig, ax = plt.subplots()
 >>> for limb in limbs:
 ...     _ = ax.add_patch(path_patch(limb))

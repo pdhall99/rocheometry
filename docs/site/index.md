@@ -12,6 +12,7 @@ A surface can be at any level from detached surfaces through the critical Roche 
 A surface can be selected by its potential, its volume radius, how far it fills its lobe, or its fill-out factor.
 
 - [Getting started](getting-started/index.md): installation and quickstart
+- [Explorer](explorer/index.md): interactive Roche equipotential surfaces explorer
 - [User guide](guide/index.md): component surfaces, how to select and measure them, sections and silhouettes, quadrature and accuracy
 - [Recipes](recipes/index.md): worked examples for common tasks
 - [API reference](api/index.md): every public name

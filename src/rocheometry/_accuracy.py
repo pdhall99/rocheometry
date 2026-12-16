@@ -39,7 +39,7 @@ class Reference(_Accuracy):
     At default orders, integrated mean curvature and mean-curvature radius have
     a 2e-8 relative bound and every other scalar 1e-10;
     `Reference(polar_order=512, azimuth_order=192)` gives 1e-10 for all
-    scalars. See [accuracy](https://pdhall99.github.io/rocheometry/accuracy/) for
+    scalars. See [accuracy](https://pdhall99.github.io/rocheometry/guide/accuracy/) for
     the outline bounds and the node contract.
 
     Args:
