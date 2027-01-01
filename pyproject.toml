@@ -98,7 +98,7 @@ accuracy = [
     "pyyaml>=6,<7",
 ]
 check-code = [
-    "ruff==0.17.6", # checked by the ruff-version pre-commit hook
+    "ruff==0.17.8", # checked by the ruff-version pre-commit hook
 ]
 check-fmt = [
     { include-group = "check-code" },
