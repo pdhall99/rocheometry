@@ -104,7 +104,7 @@ check-fmt = [
     { include-group = "check-code" },
 ]
 check-types = [
-    "pyrefly==1.5",
+    "pyrefly==1.5.3",
     # The accuracy, fits and speed tools are type-checked too.
     "scipy",
     "types-pyyaml",
