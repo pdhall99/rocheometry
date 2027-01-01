@@ -18,7 +18,7 @@ env:
   # The oldest supported Python: runs the tools, type checks and release checks.
   TOOL_PYTHON_VERSION: "3.11"
   HATCH_VERSION: "1.18.2"
-  UV_VERSION: "0.13.9"
+  UV_VERSION: "0.14.0"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
